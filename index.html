@@ -221,6 +221,41 @@ h1{margin:0;max-width:13ch;font-size:clamp(2.6rem,1.15rem + 5.4vw,5.6rem);line-h
 }
 .work:has(a:focus-visible) a:not(:focus-visible){color:var(--mute)}
 
+/* Left to Solve: the row opens a sheet listing every merged proof */
+dialog.proofs{width:min(640px,calc(100vw - 24px));max-width:none;max-height:none;padding:0;border:0;border-radius:16px;
+  background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 24px 80px rgba(10,14,20,.24);overflow:hidden}
+dialog.proofs[open]{animation:sheet-in .24s cubic-bezier(.2,0,0,1)}
+dialog.proofs::backdrop{background:rgba(15,21,30,.32);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@keyframes sheet-in{from{opacity:0;transform:translateY(10px) scale(.985)}}
+html:has(dialog.proofs[open]){overflow:hidden}
+.proofs .sheet{display:flex;flex-direction:column;max-height:min(84vh,780px);max-height:min(84dvh,780px)}
+.proofs header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 24px 0}
+.proofs h2{margin:0;font-size:1.55rem;line-height:1.1;letter-spacing:-.03em;font-weight:480}
+.proofs .x{flex:none;display:grid;place-items:center;width:36px;height:36px;margin:-4px -10px 0 0;padding:0;border:0;border-radius:999px;
+  background:none;color:var(--mute);cursor:pointer;transition:color .2s ease,background-color .2s ease}
+.proofs .x:hover{color:var(--ink);background:var(--rule)}
+.proofs .x svg{width:16px;height:16px}
+.proofs .lede{margin:10px 24px 0;max-width:34rem;color:var(--mute);font-size:15px;line-height:1.45;text-wrap:pretty}
+.proofs .lede a,.proofs .more a{color:var(--ink);background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:opacity .2s ease}
+.proofs .lede a:hover,.proofs .more a:hover{opacity:.62}
+.plist{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:18px 0 0;padding:0 24px;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.plist li+li{border-top:1px solid var(--rule)}
+.plist a{display:grid;grid-template-columns:1fr auto;column-gap:18px;row-gap:1px;align-items:baseline;padding:12px 0 13px;transition:color .2s ease}
+.plist .t{font-weight:500;letter-spacing:-.01em;text-wrap:pretty}
+.plist .s{grid-column:1;grid-row:2;color:var(--mute);font-size:13.5px;transition:color .2s ease}
+.plist .k{grid-column:2;grid-row:1;color:var(--mute);font-size:13px;transition:color .2s ease}
+@media (hover:hover){
+  .plist:hover a:not(:hover){color:var(--mute)}
+  .plist a:hover .s,.plist a:hover .k{color:var(--ink)}
+}
+.proofs .more{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:16px 24px 20px;font-size:14px}
+@media (max-width:640px){
+  .proofs header{padding:18px 18px 0}.proofs .lede{margin:8px 18px 0;font-size:14.5px}
+  .plist{padding:0 18px}.proofs .more{padding:14px 18px 18px}
+}
+@media (prefers-reduced-motion:reduce){dialog.proofs[open]{animation:none}}
+
 .contact{margin:clamp(72px,10vw,132px) 0 0}
 .contact p{margin:0;font-size:clamp(1.15rem,.9rem + 1.05vw,1.875rem);line-height:1.3;letter-spacing:-.02em;font-weight:440;text-wrap:balance;max-width:24ch}
 .contact p a{background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;background-position:0 calc(100% - .04em);transition:opacity .2s ease}
@@ -317,6 +352,7 @@ html.gliding .links a{transition:transform .25s ease!important}
   </ul>
 
   <ul class="work">
+    <li><a href="https://lefttosolve.com/a/chambersmason" data-open="proofs" aria-haspopup="dialog"><span class="name">Left to Solve</span><span class="what">Math conjectures proved with an AI agent, checked in Lean</span><span class="url">11 proofs</span></a></li>
     <li><a href="https://peplexicon.com"><span class="name">Peplexicon</span><span class="what">Peptide claims, traced back to the research</span><span class="url">peplexicon.com</span></a></li>
     <li><a href="https://pancan.ai"><span class="name">Pancan</span><span class="what">Fifteen years of pancreatic cancer research, searchable</span><span class="url">pancan.ai</span></a></li>
     <li><a href="https://check.in"><span class="name">Check In</span><span class="what">A GLP-1 companion you can text <span class="beta">(private beta)</span></span><span class="url">check.in</span></a></li>
@@ -325,6 +361,49 @@ html.gliding .links a{transition:transform .25s ease!important}
     <li><a href="https://littlejunkdrawer.com"><span class="name">Junk Drawer</span><span class="what">Small, useful utilities for the Mac</span><span class="url">littlejunkdrawer.com</span></a></li>
     <li><a href="https://vhsify.com"><span class="name">VHS-ify</span><span class="what">Make any video look like it came off a tape</span><span class="url">vhsify.com</span></a></li>
   </ul>
+
+  <dialog class="proofs" id="proofs" aria-labelledby="proofs-title">
+    <div class="sheet">
+      <header>
+        <h2 id="proofs-title">Left to Solve</h2>
+        <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      </header>
+      <p class="lede">Conjectures from OEIS and MathOverflow, proved or refuted with an AI agent and checked line by line by the Lean proof checker. Each one is merged into <a href="https://lefttosolve.com">Left to Solve</a>, an open collection of machine-checked math.</p>
+      <ol class="plist">
+        <li><a href="https://lefttosolve.com/p/oeis-a101265"><span class="t">Every positive solution of ab | (a+b)(a+b+1)</span><span class="s">OEIS A101265</span><span class="k">Proof</span></a></li>
+        <li><a href="https://lefttosolve.com/p/oeis-a032908"><span class="t">The same divisibility conjecture, from its companion sequence</span><span class="s">OEIS A032908</span><span class="k">Proof</span></a></li>
+        <li><a href="https://lefttosolve.com/p/mo-182446"><span class="t">Convexity of a function from epidemic spreading</span><span class="s">MathOverflow 182446</span><span class="k">Disproof</span></a></li>
+        <li><a href="https://lefttosolve.com/p/oeis-a228320"><span class="t">Hosoya–Wiener polynomial of the Mycielskian of a cycle</span><span class="s">OEIS A228320</span><span class="k">Proof</span></a></li>
+        <li><a href="https://lefttosolve.com/p/mo-488609"><span class="t">Four recursions for Stirling numbers of both kinds</span><span class="s">MathOverflow 488609</span><span class="k">Proof</span></a></li>
+        <li><a href="https://lefttosolve.com/p/mo-488757"><span class="t">Recursions for exp(t·A(x)) and the reversion of A</span><span class="s">MathOverflow 488757</span><span class="k">Proof</span></a></li>
+        <li><a href="https://lefttosolve.com/p/mo-490088"><span class="t">An in-place algorithm for OEIS A103239</span><span class="s">MathOverflow 490088</span><span class="k">Proof</span></a></li>
+        <li><a href="https://lefttosolve.com/p/mo-452857"><span class="t">A sequence whose block sums give OEIS A343685</span><span class="s">MathOverflow 452857</span><span class="k">Proof</span></a></li>
+        <li><a href="https://lefttosolve.com/p/mo-479037"><span class="t">An in-place algorithm for a Schröder-type diagonal</span><span class="s">MathOverflow 479037</span><span class="k">Proof</span></a></li>
+        <li><a href="https://lefttosolve.com/p/mo-450857"><span class="t">A multi-continued fraction for OEIS A112487</span><span class="s">MathOverflow 450857</span><span class="k">Proof</span></a></li>
+        <li><a href="https://lefttosolve.com/p/mo-407530"><span class="t">A recurrence for block sums of a 2-regular sequence</span><span class="s">MathOverflow 407530</span><span class="k">Proof</span></a></li>
+      </ol>
+      <p class="more"><a href="https://lefttosolve.com/a/chambersmason">Profile on Left to Solve</a><a href="https://github.com/lefttosolve2/open-math-agents/pulls?q=is%3Apr+is%3Amerged+author%3Achambersmason">Pull requests on GitHub</a></p>
+    </div>
+  </dialog>
+  <script>
+  (function(){
+    var d=document.getElementById('proofs');
+    if(!d||typeof d.showModal!=='function')return;   // no dialog support: the row stays a plain link to the profile
+    var open=function(){if(!d.open)d.showModal()};
+    document.querySelectorAll('[data-open="proofs"]').forEach(function(a){
+      a.addEventListener('click',function(e){
+        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;   // new tab or window: follow the link
+        e.preventDefault();open();
+      });
+    });
+    // A click on the backdrop lands on the dialog itself; the sheet fills it, so a click inside never does
+    d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-close]'))d.close()});
+    d.addEventListener('close',function(){if(location.hash==='#proofs')history.replaceState(null,'',location.pathname+location.search)});
+    var fromHash=function(){if(location.hash==='#proofs')open()};
+    window.addEventListener('hashchange',fromHash);
+    fromHash();   // masonchambers.com/#proofs opens the list directly
+  })();
+  </script>
 
   <section class="contact">
     <p>Say hello at <a href="mailto:mason@masonchambers.com">mason@masonchambers.com</a>, or <a href="https://cal.com/masonchambers">book a time</a>.</p>
