@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proofs · Mason Chambers</title>
+<meta name="description" content="Four new results in mathematics by Mason Chambers, found and checked with help from AI. Each comes with a paper or a certificate you can run. None has been peer reviewed.">
+<link rel="canonical" href="https://masonchambers.com/proofs/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Proofs · Mason Chambers">
+<meta property="og:description" content="Four new results in mathematics, each with a paper or a certificate you can run. Not yet peer reviewed.">
+<meta property="og:url" content="https://masonchambers.com/proofs/">
+<meta property="og:image" content="https://masonchambers.com/assets/icons/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@mason_compsci">
+<meta name="theme-color" content="#F4F3EF" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#0F151E" media="(prefers-color-scheme:dark)">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/assets/icons/site.webmanifest">
+<link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Same paper, ink and type as the homepage, at rest: this page has no sky, so the colours are the day and night pair. */
+@font-face{font-family:"Bricolage";src:url("/assets/fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:light dark;--bg:#F4F3EF;--ink:#1A1A18;--mute:#62625F;--rule:#DCDBD7;--chip:#FAFAF8;--hi:rgba(255,255,255,.6);--cast:rgba(58,68,88,.11);--pad:clamp(22px,5.2vw,72px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0F151E;--ink:#E6E3DC;--mute:#9A9A98;--rule:#353A41;--chip:#1E232B;--hi:rgba(255,255,255,.07);--cast:rgba(0,0,0,.4)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Bricolage",ui-sans-serif,system-ui,-apple-system,"Helvetica Neue",sans-serif;font-optical-sizing:auto;
+  font-size:16px;line-height:1.5;font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  font-feature-settings:"kern","tnum" 0}
+::selection{background:var(--ink);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,canvas:focus-visible{outline:1.5px solid var(--ink);outline-offset:4px;border-radius:3px}
+.skip{position:absolute;left:var(--pad);top:-60px;padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:14px;z-index:2}
+.skip:focus{top:12px}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(var(--pad),env(safe-area-inset-right)) 0 max(var(--pad),env(safe-area-inset-left))}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-top:clamp(22px,4vw,40px);font-size:15px}
+.top a{color:var(--mute);transition:color .2s ease}
+.top a:hover,.top a[aria-current]{color:var(--ink)}
+.top nav{display:flex;gap:22px}
+@media (pointer:coarse){.top a{padding:8px 0;margin:-8px 0}}
+
+h1{margin:clamp(56px,12vh,136px) 0 0;max-width:13ch;font-size:clamp(2.6rem,1.15rem + 5.4vw,5.6rem);line-height:.98;letter-spacing:-.04em;font-weight:460;text-wrap:balance}
+.intro{margin:clamp(22px,2.6vw,34px) 0 0;max-width:34rem;color:var(--mute);font-size:clamp(1rem,.94rem + .22vw,1.125rem);line-height:1.5;text-wrap:pretty}
+.u{color:var(--ink);background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;transition:opacity .2s ease}
+.u:hover{opacity:.62}
+
+/* One card per result: the same lit chip as the homepage links, grown to hold a paragraph */
+.results{list-style:none;margin:clamp(48px,7vw,96px) 0 0;padding:0;display:grid;gap:clamp(16px,2vw,24px)}
+.card{display:grid;gap:22px;padding:22px 20px 20px;border-radius:16px;background:var(--chip);
+  box-shadow:0 0 0 1px var(--rule),0 3px 10px var(--cast),inset 0 1px 0 var(--hi)}
+.when{margin:0 0 10px;color:var(--mute);font-size:13.5px;font-variant-numeric:tabular-nums}
+.card h2{margin:0;max-width:30ch;font-size:clamp(1.3rem,1.12rem + .7vw,1.55rem);line-height:1.14;letter-spacing:-.03em;font-weight:480;text-wrap:balance}
+.sum{margin:12px 0 0;max-width:40rem;text-wrap:pretty}
+.means{margin:16px 0 0;padding:0;max-width:40rem}
+.means dt{margin-top:14px;color:var(--mute);font-size:13.5px}
+.means dt:first-child{margin-top:0}
+.means dd{margin:2px 0 0;color:var(--mute);text-wrap:pretty}
+.means dd strong{color:var(--ink);font-weight:500}
+.means dd .u{white-space:nowrap}
+
+.side{display:grid;gap:18px;align-content:start;padding-top:18px;border-top:1px solid var(--rule)}
+.side h3{margin:0 0 9px;color:var(--mute);font-size:13.5px;font-weight:400}
+.badges{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.badges li{display:inline-flex;align-items:center;gap:7px;min-height:27px;padding:3px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule);font-size:13px;line-height:1.25;color:var(--ink)}
+.badges li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.badges li.open::before{background:none;box-shadow:inset 0 0 0 1.25px var(--mute)}
+.files{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.files a{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:5px 16px 5px 13px;border-radius:999px;background:var(--bg);color:var(--ink);
+  font-size:14.5px;font-weight:500;letter-spacing:-.005em;line-height:1.2;
+  box-shadow:0 0 0 1px var(--rule),0 3px 8px var(--cast),inset 0 1px 0 var(--hi);transition:transform .25s ease}
+.files a span{color:var(--mute);font-weight:400;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.files svg{flex:none;width:16px;height:16px}
+.files a:hover{transform:translateY(-1px)}
+.files a:active{transform:translateY(0)}
+
+/* The 11-face body, drawn on a small canvas once it scrolls into view */
+.solid{margin:20px 0 0;max-width:40rem}
+.solid canvas{display:block;width:100%;aspect-ratio:16/10;border-radius:12px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--rule);cursor:grab;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.solid canvas.held{cursor:grabbing}
+.solid canvas:focus-visible{outline-offset:3px;border-radius:12px}
+.solid figcaption{margin-top:10px;color:var(--mute);font-size:13.5px;line-height:1.45;text-wrap:pretty}
+.solid button{font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;
+  background-image:linear-gradient(currentColor,currentColor);background-size:100% 1px;background-repeat:no-repeat;background-position:0 100%}
+.solid button:hover{opacity:.62}
+.solid button[hidden]{display:none}
+@media (pointer:coarse){.solid button{position:relative}.solid button::after{content:"";position:absolute;inset:-10px -6px}}
+
+.about{margin:clamp(56px,8vw,104px) 0 0;max-width:40rem}
+.about h2{margin:0;font-size:clamp(1.15rem,.9rem + 1.05vw,1.875rem);line-height:1.3;letter-spacing:-.02em;font-weight:440;text-wrap:balance}
+.about p{margin:14px 0 0;color:var(--mute);text-wrap:pretty}
+.about p strong{color:var(--ink);font-weight:500}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:clamp(64px,9vw,120px);padding-bottom:max(clamp(36px,6vw,64px),env(safe-area-inset-bottom));color:var(--mute);font-size:14px}
+footer a{transition:color .2s ease}
+footer a:hover{color:var(--ink)}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+
+@media (min-width:860px){
+  .card{grid-template-columns:minmax(0,1fr) minmax(15rem,17.5rem);column-gap:clamp(32px,5vw,72px);padding:30px 32px 30px}
+  .side{padding-top:0;border-top:0;padding-left:clamp(24px,3vw,36px);border-left:1px solid var(--rule)}
+  .files{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.solid,.skip{display:none}.card{box-shadow:0 0 0 1px #999;break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#results">Skip to the results</a>
+<div class="wrap">
+  <header class="top">
+    <a href="/">Mason Chambers</a>
+    <nav aria-label="Site"><a href="/proofs/" aria-current="page">Proofs</a><a href="mailto:mason@masonchambers.com">Contact</a></nav>
+  </header>
+
+  <main>
+    <h1>Proofs you can check.</h1>
+    <p class="intro">Four new results in mathematics, found and checked with a lot of help from AI. Each comes with a paper or a certificate script you can run yourself. None has been peer reviewed yet, so read them as claims that are open to checking.</p>
+
+    <ol class="results" id="results">
+
+      <li><article class="card" aria-labelledby="r1">
+        <div class="body">
+          <p class="when">Posted <time datetime="2026-12-12">12 Dec 2026</time> · Systems biology</p>
+          <h2 id="r1">Five steady states and tristability in the ERK and Wnt signalling networks</h2>
+          <p class="sum">Two well-known models of cancer-related cell signalling, ERK and Wnt, can each settle into five steady states, three of them stable. Until now the expectation was at most three.</p>
+          <dl class="means">
+            <dt>What it means</dt>
+            <dd>For ERK, this disproves the full-network part of a 2019 conjecture, and for Wnt it answers a question left open in 2016. The examples sit in narrow parameter windows and are not calibrated to real cells.</dd>
+            <dt>Credit</dt>
+            <dd>For ERK, the upper bound of five is T. Correia’s, announced in a separate preprint. <strong>Granting that bound, the maximum is exactly five.</strong> For Wnt the maximum is 5, 7 or 9 and remains open.</dd>
+          </dl>
+        </div>
+        <div class="side">
+          <div>
+            <h3>Status</h3>
+            <ul class="badges">
+              <li class="open">Preprint · not peer-reviewed</li>
+              <li>Computer-certified</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Downloads</h3>
+            <ul class="files">
+              <li><a href="/assets/proofs/erk-wnt-five-steady-states.pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12.5 5v9.25h-8.5zM9 2v3.25h3.25" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Paper <span>PDF · 18 pages · 420 KB</span></a></li>
+              <li><a href="/assets/proofs/erk-wnt-certificates.zip" download><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.25M4.75 7.25 8 10.5l3.25-3.25M2.75 13.5h10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Certificates <span>ZIP · 460 KB</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </article></li>
+
+      <li><article class="card" aria-labelledby="r2">
+        <div class="body">
+          <p class="when">Posted <time datetime="2026-12-12">12 Dec 2026</time> · Dynamical systems</p>
+          <h2 id="r2">New lower bounds for local cyclicity of cubic and cubic Kolmogorov systems</h2>
+          <p class="sum">A cubic system in the plane with 13 small limit cycles around a single point, where the best published count was 12, and a predator–prey type cubic system with 8, where it was 6.</p>
+          <dl class="means">
+            <dt>What it means</dt>
+            <dd>Hilbert’s 16th problem asks how many isolated closed orbits a polynomial system in the plane can have. These are new lower bounds for the local version of that question in degree three. <strong>The records are the best found in a literature search, so the novelty is provisional until specialists have looked.</strong></dd>
+          </dl>
+        </div>
+        <div class="side">
+          <div>
+            <h3>Status</h3>
+            <ul class="badges">
+              <li class="open">Preprint · not peer-reviewed</li>
+              <li>Computer-certified</li>
+              <li>Independently re-computed</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Downloads</h3>
+            <ul class="files">
+              <li><a href="/assets/proofs/cubic-local-cyclicity-13-kolmogorov-8.pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12.5 5v9.25h-8.5zM9 2v3.25h3.25" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Paper <span>PDF · 12 pages · 390 KB</span></a></li>
+              <li><a href="/assets/proofs/limit-cycle-certificates.zip" download><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.25M4.75 7.25 8 10.5l3.25-3.25M2.75 13.5h10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Certificates <span>ZIP · 15 KB</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </article></li>
+
+      <li><article class="card" aria-labelledby="r3">
+        <div class="body">
+          <p class="when">Posted <time datetime="2026-12-12">12 Dec 2026</time> · Reaction networks</p>
+          <h2 id="r3">An independent proof of Feliu–Helmer Conjecture 4.1</h2>
+          <p class="sum">A chemical network built from one reversible reaction, with every species also flowing in and out, has at most three positive steady states, however many species it has.</p>
+          <dl class="means">
+            <dt>What it means</dt>
+            <dd>This is a second proof of a conjecture that had already been settled days before. The argument is elementary and can be checked by hand, and it takes a different route: convexity, reduced to an inequality about integer weights.</dd>
+            <dt>Priority</dt>
+            <dd><strong>T. Correia posted a proof first, on 9 December 2026, two days before this note was written</strong> (Zenodo, <a class="u" href="https://doi.org/10.5281/zenodo.25021451">doi:10.5281/zenodo.25021451</a>). That work has priority. This proof was found independently and uses a different method.</dd>
+          </dl>
+        </div>
+        <div class="side">
+          <div>
+            <h3>Status</h3>
+            <ul class="badges">
+              <li class="open">Preprint · not peer-reviewed</li>
+              <li class="open">Second proof · not the first</li>
+              <li>Checkable by hand</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Downloads</h3>
+            <ul class="files">
+              <li><a href="/assets/proofs/feliu-helmer-conjecture-4-1-proof.pdf"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.75h5.25L12.5 5v9.25h-8.5zM9 2v3.25h3.25" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Paper <span>PDF · 8 pages · 400 KB</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </article></li>
+
+      <li><article class="card" aria-labelledby="r4">
+        <div class="body">
+          <p class="when">Posted <time datetime="2026-12-12">12 Dec 2026</time> · Geometry</p>
+          <h2 id="r4">A mono-unstable polyhedron with 11 faces</h2>
+          <p class="sum">A convex solid of uniform density with 11 flat faces and exactly one unstable balance point: a single corner it can be stood on, and only just.</p>
+          <dl class="means">
+            <dt>What it means</dt>
+            <dd>Published constructions of such a solid have 18 faces. This one shows that 11 are enough. <strong>It is not shown to be the fewest possible.</strong></dd>
+          </dl>
+          <figure class="solid">
+            <canvas id="solid" width="640" height="400" tabindex="0" role="img" aria-label="The 11-face solid, slowly turning. It is a thin, roughly oval plate with a slanted rim and 18 corners. A dot marks the one corner where it balances unstably. Drag, or use the arrow keys, to turn it.">A thin, roughly oval plate with 11 flat faces and 18 corners.</canvas>
+            <figcaption>The body itself, computed from the 11 planes in the certificate. It is a thin plate, so its thickness is drawn 40× to make the faces visible. The dot is the one unstable corner. Drag to turn it. <button type="button" id="spin" aria-pressed="true" hidden>Pause</button></figcaption>
+          </figure>
+        </div>
+        <div class="side">
+          <div>
+            <h3>Status</h3>
+            <ul class="badges">
+              <li class="open">No paper yet · not peer-reviewed</li>
+              <li>Computer-certified</li>
+              <li>Independently re-computed</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Downloads</h3>
+            <ul class="files">
+              <li><a href="/assets/proofs/mono-unstable-11-faces-run.py" download><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8.25M4.75 7.25 8 10.5l3.25-3.25M2.75 13.5h10.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Certificate <span>Python · 14 KB</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </article></li>
+
+    </ol>
+
+    <section class="about" aria-labelledby="about">
+      <h2 id="about">How far to trust these.</h2>
+      <p>These results were found and checked with substantial help from AI (Claude). The computational claims come with certificates: short scripts that redo the decisive steps in exact rational or rigorous interval arithmetic, so that nothing rests on rounding. <strong>None of this has been peer reviewed.</strong></p>
+      <p>“Computer-certified” means a script anyone can run confirms the stated claim. “Independently re-computed” means a second, separately written program reproduced it. That program was also written with AI; it was not a human referee.</p>
+      <p>If you find a mistake, corrections are welcome at <a class="u" href="mailto:mason@masonchambers.com">mason@masonchambers.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Mason Chambers, Los Angeles</span>
+    <nav aria-label="Elsewhere"><a href="/">masonchambers.com</a><a href="https://www.linkedin.com/in/mason-chambers/">LinkedIn</a><a href="https://x.com/mason_compsci">X</a></nav>
+  </footer>
+</div>
+
+<script>
+/* The 11-face body. Its 18 corners were computed offline, exactly, from the PLANES list in the certificate
+   (/assets/proofs/mono-unstable-11-faces-run.py), then moved so the centre of mass is the origin, with z scaled 40x.
+   Faces are listed counter-clockwise seen from outside; u is the unstable corner. Nothing is drawn until the canvas is on screen. */
+(function(){
+  var c=document.getElementById('solid'); if(!c||!c.getContext) return;
+  var S={"v":[[-0.5842,0.5382,-0.0739],[-0.1632,0.999,-0.0888],[-0.6519,-0.036,-0.0547],[-0.6176,-0.1619,-0.0504],[-0.1589,-0.4946,-0.0387],[0.1774,-0.4987,-0.0381],[0.598,-0.1812,-0.0483],[0.6217,-0.1055,-0.0508],[0.585,0.3994,-0.0678],[0.3745,0.7125,-0.0786],[-0.6624,0.131,-0.0195],[-0.4479,-0.3657,0.0902],[-0.3789,-0.4261,0.1095],[-0.0734,-0.4122,0.1501],[0.373,-0.4311,0.1205],[0.4635,-0.354,0.1004],[0.6646,0.138,0.0],[0.6418,0.2513,-0.018]],"f":[[9,8,7,6,5,4,3,2,0,1],[12,13,1,0,10,11],[0,2,10],[11,10,2,3],[4,12,11,3],[5,14,13,12,4],[6,15,14,5],[6,7,16,15],[17,16,7,8],[17,8,9],[14,15,16,17,9,1,13]],"u":1};
+  var g=c.getContext('2d'), btn=document.getElementById('spin');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var yaw=.6, pitch=-1.02, spin=!reduce, seen=false, raf=0, last=0, W=0, H=0, ink='#1A1A18', bg='#F4F3EF';
+  function colours(){var s=getComputedStyle(document.documentElement);ink=s.getPropertyValue('--ink').trim()||ink;bg=s.getPropertyValue('--bg').trim()||bg}
+  function size(){
+    var r=c.getBoundingClientRect(), d=Math.min(2,window.devicePixelRatio||1);
+    W=r.width; H=r.height; if(!W||!H) return;
+    c.width=Math.round(W*d); c.height=Math.round(H*d); g.setTransform(d,0,0,d,0,0);
+  }
+  function draw(){
+    if(!W||!H) return;
+    var cy=Math.cos(yaw), sy=Math.sin(yaw), cp=Math.cos(pitch), sp=Math.sin(pitch), k=Math.min(W/2.3,H/1.45), ox=W/2, oy=H/2+k*.06;
+    /* Turn about the body's own axis first, then tip it toward the viewer. */
+    var P=S.v.map(function(p){
+      var x=p[0]*cy-p[1]*sy, y=p[0]*sy+p[1]*cy, z=p[2];
+      var y2=y*cp-z*sp, z2=y*sp+z*cp, f=1/(1-z2*.16);
+      return [ox+x*k*f, oy-y2*k*f, z2];
+    });
+    var F=S.f.map(function(f){
+      var a=P[f[0]], b=P[f[1]], d=P[f[2]], n=(b[0]-a[0])*(d[1]-a[1])-(b[1]-a[1])*(d[0]-a[0]);
+      return {f:f, front:n<0, z:f.reduce(function(s,i){return s+P[i][2]},0)/f.length};
+    });
+    function path(f){g.beginPath();f.forEach(function(i,j){j?g.lineTo(P[i][0],P[i][1]):g.moveTo(P[i][0],P[i][1])});g.closePath()}
+    g.clearRect(0,0,W,H); g.lineJoin='round';
+    /* The far side shows through faintly, as through glass. */
+    g.strokeStyle=ink; g.lineWidth=1; g.globalAlpha=.16;
+    F.forEach(function(q){if(!q.front){path(q.f);g.stroke()}});
+    F.filter(function(q){return q.front}).sort(function(a,b){return a.z-b.z}).forEach(function(q,i,all){
+      path(q.f); g.globalAlpha=.05+.09*(all.length>1?i/(all.length-1):1); g.fillStyle=ink; g.fill();
+      g.globalAlpha=.78; g.lineWidth=1.15; g.stroke();
+    });
+    var u=P[S.u], shown=F.some(function(q){return q.front&&q.f.indexOf(S.u)>=0});
+    g.globalAlpha=shown?1:.4; g.beginPath(); g.arc(u[0],u[1],4.5,0,6.2832); g.fillStyle=ink; g.fill();
+    g.lineWidth=2; g.strokeStyle=bg; g.stroke(); g.globalAlpha=1;
+  }
+  function frame(t){
+    raf=0; if(!seen) return;
+    if(spin){yaw+=Math.min(50,t-(last||t))*.00022; last=t; draw(); raf=requestAnimationFrame(frame)}
+  }
+  function go(){last=0; if(spin&&seen&&!raf) raf=requestAnimationFrame(frame)}
+  function setSpin(on){spin=on; if(btn){btn.textContent=on?'Pause':'Turn it';btn.setAttribute('aria-pressed',on?'true':'false')} go()}
+  function start(){
+    colours(); size(); draw(); if(btn){btn.hidden=false;setSpin(spin)}
+    if(window.ResizeObserver) new ResizeObserver(function(){size();draw()}).observe(c); else addEventListener('resize',function(){size();draw()});
+    var m=matchMedia('(prefers-color-scheme: dark)'), f=function(){colours();draw()}; m.addEventListener?m.addEventListener('change',f):m.addListener(f);
+    var px=0, py=0, held=false;
+    c.addEventListener('pointerdown',function(e){held=true;px=e.clientX;py=e.clientY;c.classList.add('held');try{c.setPointerCapture(e.pointerId)}catch(x){} setSpin(false)});
+    c.addEventListener('pointermove',function(e){
+      if(!held) return;
+      yaw+=(e.clientX-px)*.009; if(e.pointerType==='mouse') pitch=Math.max(-1.5,Math.min(-.15,pitch+(e.clientY-py)*.007));
+      px=e.clientX; py=e.clientY; draw();
+    });
+    ['pointerup','pointercancel'].forEach(function(n){c.addEventListener(n,function(){held=false;c.classList.remove('held')})});
+    c.addEventListener('keydown',function(e){
+      var k=e.key, hit=true;
+      if(k==='ArrowLeft') yaw-=.12; else if(k==='ArrowRight') yaw+=.12;
+      else if(k==='ArrowUp') pitch=Math.max(-1.5,pitch-.1); else if(k==='ArrowDown') pitch=Math.min(-.15,pitch+.1);
+      else hit=false;
+      if(hit){e.preventDefault();setSpin(false);draw()}
+    });
+    if(btn) btn.addEventListener('click',function(){setSpin(!spin)});
+  }
+  var begun=false;
+  function see(on){seen=on; if(on&&!begun){begun=true;start()} if(on) go()}
+  if('IntersectionObserver' in window) new IntersectionObserver(function(es){see(es[es.length-1].isIntersecting)},{rootMargin:'120px'}).observe(c);
+  else see(true);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden) go()});
+})();
+</script>
+<script src="/assets/v.js" defer></script>
+</body>
+</html>
