@@ -309,6 +309,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 20px}
 
     </ol>
 
+    <section class="about" aria-labelledby="engine">
+      <h2 id="engine">The engine, open source.</h2>
+      <p>Several of these results were computed with <a class="u" href="https://github.com/chambersmason/outward"><strong>outward</strong></a>, a small Rust library for rigorous numerics that is now open source. It does interval arithmetic with outward rounding, double-double arithmetic, automatic differentiation, a branch-and-bound prover and focal values of planar vector fields. Every proof it finds comes with a certificate that a short standalone Python script replays in exact rational arithmetic, so you do not have to trust the Rust code to trust the result.</p>
+      <p>Dual-licensed MIT / Apache-2.0. Source, docs and a reproduction of the order-13 weak focus: <a class="u" href="https://github.com/chambersmason/outward">github.com/chambersmason/outward</a>.</p>
+    </section>
+
     <section class="about" aria-labelledby="about">
       <h2 id="about">How far to trust these.</h2>
       <p>These results were found and checked with substantial help from AI (Claude). The computational claims come with certificates: short scripts that redo the decisive steps in exact rational or rigorous interval arithmetic, so that nothing rests on rounding. <strong>None of this has been peer reviewed.</strong></p>
